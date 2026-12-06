@@ -87,6 +87,11 @@ html {
     scroll-behavior: auto;
   }
 
+  .animate-marquee,
+  .animate-marquee-vertical {
+    animation: none !important;
+  }
+
   .scroll-reveal {
     opacity: 1 !important;
     transform: none !important;

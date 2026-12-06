@@ -7,10 +7,55 @@ export const projectCategories = [
   "Web",
   "Research",
 ];
+export const certificates = [
+  {
+    title: "Probability for AI",
+    issuer: "Stanford University · Code in Place",
+    date: "Dec 2026",
+    credentialId: "n0ac2x",
+    credentialUrl: "https://pai.stanford.edu/pai1/certificate/n0ac2x",
+    file: "/certificates/PAI_ARJUN.png",
+  },
+  {
+    title: "CS50's Introduction to Artificial Intelligence with Python",
+    issuer: "Harvard University",
+    date: "Nov 2026",
+    credentialId: "8f84d626-ad36-450b-ab3c-c83f5c894768",
+    credentialUrl: "https://cs50.harvard.edu/certificates/8f84d626-ad36-450b-ab3c-c83f5c894768/",
+    file: "/certificates/CS50 AI.jpg",
+  },
+  {
+    title: "GitHub Foundations",
+    issuer: "DataCamp",
+    date: "Oct 2026",
+    credentialId: "f48fb3c9b300cc9a054914bf4b740585201529e9",
+    file: "/certificates/GitHub Foundations.jpg",
+  },
+  {
+    title: "Python Developer Associate",
+    issuer: "DataCamp",
+    date: "Sep 2026",
+    file: "/certificates/Python Developer Associate.png",
+  },
+  {
+    title: "Hugging Face Deep Reinforcement Learning Course",
+    issuer: "Hugging Face",
+    date: "Aug 2026",
+    skills: ["Reinforcement Learning", "Deep Learning"],
+    file: "/certificates/Hugging FACE DEEP RL.jpg",
+  },
+  {
+    title: "McKinsey.org Forward Program",
+    issuer: "McKinsey & Company",
+    date: "Dec 2025",
+    file: "/certificates/Macckinsey Forward.jpg",
+  },
+];
 
 export const myProjects = [
   {
     id: 1,
+    featured: true,
     category: "AI/ML",
     title: "AI Video Factory Using Gemini API",
     description: "A pipeline that transforms ideas into animated stories with AI-generated scripts, voiceovers and rendered video.",
@@ -19,6 +64,12 @@ export const myProjects = [
       "Google Cloud Text-to-Speech for natural voice synthesis.",
       "Asynchronous workflows for parallel processing and MoviePy rendering at 30fps.",
     ],
+    caseStudy: {
+      problem: "Turning a short idea into a polished animated story requires scripting, voice generation and video rendering to work together.",
+      approach: "Connected Gemini-generated scripts, Google Cloud Text-to-Speech and asynchronous MoviePy rendering in one Python pipeline.",
+      contribution: "Connected Gemini script generation, Google Cloud Text-to-Speech, asynchronous workflows and MoviePy rendering in a Python pipeline.",
+      result: "Built an end-to-end workflow that transforms an idea into a rendered story video.",
+    },
     href: "https://colab.research.google.com/drive/1GuA9x5kSY23anvk3ZF0WLAgbR5pBKW1Q?usp=sharing",
     timelineBadge: { label: "ECE · 2023–27", target: "experience-education" },
     logo: "",
@@ -30,6 +81,7 @@ export const myProjects = [
   },
   {
     id: 2,
+    featured: true,
     category: "Research",
     title: "Flappy Bird AI Using Deep Q-Network",
     description: "An autonomous Flappy Bird agent trained with a Deep Q-Network, learning gameplay through reinforcement learning and reaching scores above 30 without human input.",
@@ -37,6 +89,12 @@ export const myProjects = [
       "Implemented experience replay and target networks to improve training stability and convergence.",
       "Built the agent and game environment with Python, PyTorch, reinforcement learning and Pygame.",
     ],
+    caseStudy: {
+      problem: "Flappy Bird requires an agent to make repeated decisions from game state without human input.",
+      approach: "Built a game environment and Deep Q-Network agent with experience replay and target networks.",
+      contribution: "Built the game environment and DQN agent, including experience replay and target networks.",
+      result: "The agent learned to play autonomously and reached scores above 30.",
+    },
     href: "https://github.com/TheLearnerAllTime002/Flappy-Bird-DQN",
     timelineBadge: { label: "ECE · 2023–27", target: "experience-education" },
     logo: "",
@@ -50,6 +108,7 @@ export const myProjects = [
   },
   {
     id: 10,
+    featured: true,
     category: "Research",
     title: "PMSM Thermal Prediction — Physics-Informed LSTM",
     description: "Research work on long-horizon prediction of permanent-magnet synchronous motor stator winding temperature.",
@@ -63,6 +122,7 @@ export const myProjects = [
     caseStudy: {
       problem: "Long-horizon PMSM stator winding temperature forecasts can drift and become physically implausible over hundreds of steps.",
       approach: "Developed a physics-informed LSTM and used energy-constrained residual modelling with long-horizon error analysis.",
+      contribution: "Developed the physics-informed forecasting model, energy-constrained residual approach and long-horizon evaluation.",
       result: "Achieved 0.0396°C MAE and 0.99998 R²; improved 500-step forecasting stability by 72.94%.",
     },
     logo: "",
@@ -74,6 +134,7 @@ export const myProjects = [
   },
   {
     id: 3,
+    featured: true,
     category: "Web",
     title: "El-Profesor AI",
     description: "A Money Heist-inspired AI chatbot interface with character personas and customisation features.",
@@ -82,6 +143,12 @@ export const myProjects = [
       "DeepThink mode for long-context reasoning and a command palette for fast navigation.",
       "Conversation export and optional XP-based gamification.",
     ],
+    caseStudy: {
+      problem: "A general chatbot interface does not provide the distinct personas and navigation controls this experience calls for.",
+      approach: "Added character-specific system prompts, a DeepThink mode and a command palette for quick navigation.",
+      contribution: "Implemented character personas, DeepThink, command-palette navigation, conversation export and optional gamification.",
+      result: "Delivered a configurable AI chat interface with conversation export and optional gamification.",
+    },
     href: "https://el-profesor-ai.vercel.app/",
     timelineBadge: { label: "ECE · 2023–27", target: "experience-education" },
     logo: "",
@@ -184,6 +251,7 @@ export const myProjects = [
   },
   {
     id: 8,
+    featured: true,
     category: "Web",
     title: "Intervue AI — AI-Powered Interview Preparation Platform",
     description: "A full-stack AI career platform for interview practice, resume feedback, cover letters, learning roadmaps and job application tracking.",
@@ -197,6 +265,7 @@ export const myProjects = [
     caseStudy: {
       problem: "Interview preparation, resume feedback and application tracking often live in separate tools, making progress difficult to manage.",
       approach: "Built six career workflows on a five-service backend with an Express API gateway, MongoDB and Redis; integrated Groq with LangChain and LangGraph for interview and resume workflows.",
+      contribution: "Built six career workflows on a five-service backend and integrated the AI interview and resume workflows.",
       result: "Delivered a unified preparation platform with six capabilities for 20+ users, including mock interviews, ATS resume analysis, cover letters and roadmaps.",
     },
     logo: "",
@@ -210,6 +279,7 @@ export const myProjects = [
   },
   {
     id: 9,
+    featured: true,
     category: "AI/ML",
     title: "AgriSync — AI-Powered Smart Agriculture Platform",
     description: "A precision agriculture platform that turns soil images and lab data into nutrient insights, crop recommendations and fertilizer plans.",
@@ -219,6 +289,12 @@ export const myProjects = [
       "Includes multilingual guidance, field mapping, offline text-to-speech, analysis history and an AI agriculture assistant.",
       "Developed with a four-person team for Infosys Springboard Virtual Internship 7.0.",
     ],
+    caseStudy: {
+      problem: "Farmers need actionable soil and crop guidance based on soil images and laboratory data.",
+      approach: "Combined soil nutrient prediction, crop recommendations and fertilizer estimation with a React and Node.js application.",
+      contribution: "As part of a four-person team, contributed to model development, ML integration, field-map analysis and community features.",
+      result: "Delivered a team-built agriculture platform with multilingual guidance, field mapping and analysis history.",
+    },
     href: "https://github.com/Springboard-Internship-2026/AI-Powered-Soil-Analytics-System-For-Nutrient-Assessment-And-Intelligent-Crop-Advisory-OCT-2026/tree/main",
     timelineBadge: { label: "Infosys · Sept–Nov 2026", target: "experience-infosys" },
     logo: "",
@@ -237,6 +313,17 @@ export const mySocials = [
   { name: "Linkedin", href: "https://www.linkedin.com/in/arjun-mitra-2761a9260/", icon: "/assets/socials/linkedIn.svg" },
   { name: "Instagram", href: "https://www.instagram.com/thelearneralltime/", icon: "/assets/socials/instagram.svg" },
   { name: "GitHub", href: "https://github.com/TheLearnerAllTime002", icon: "/assets/socials/GitHub.svg" },
+];
+
+export const reviews = [
+  { name: "Rahul Singh", username: "@rahul", body: "Congratulations to u and the team!" },
+  { name: "Tanisha Ghosh", username: "@chillbabe", body: "I don't know what to say. I'm speechless. This is amazing." },
+  { name: "Sounak Mal", username: "@sonu", body: "Congratulations Arjun.." },
+  { name: "Surajit Singh", username: "@surajit", body: "Brilliant presentation! Proud of you, brother." },
+  { name: "Ruprekha Hait", username: "@rupu", body: "Proud of you, brother." },
+  { name: "Angana Mukhopadhyay", username: "@angana", body: "Congratulations, Arjun!" },
+  { name: "George Miloradovich", username: "@george", body: "Impressive work, Arjun! The use of Gemini Pro API and Google Cloud TTS to streamline the animation process is fascinating." },
+  { name: "Adrishikhar Chowdhury", username: "@mota", body: "So glad I found this. I have starred the repo." },
 ];
 
 export const experiences = [
@@ -328,15 +415,4 @@ export const experiences = [
       "Contributed to project development, ML integration and model development, as well as field map analysis and community features.",
     ],
   },
-];
-
-export const reviews = [
-  { name: "Rahul Singh", username: "@rahul", body: "Congratulations to u and the team!", img: "https://robohash.org/jack" },
-  { name: "Tanisha Ghosh", username: "@chillbabe", body: "I don't know what to say. I'm speechless. This is amazing.", img: "https://robohash.org/jill" },
-  { name: "Sounak Mal", username: "@sonu", body: "Congratulations Arjun..", img: "https://robohash.org/john" },
-  { name: "Surajit Singh", username: "@surajit", body: "Brilliant presentation! Proud of you, brother.", img: "https://robohash.org/alice" },
-  { name: "Ruprekha Hait", username: "@rupu", body: "Proud of you, brother.", img: "https://robohash.org/bob" },
-  { name: "Angana Mukhopadhyay", username: "@angana", body: "Congratulations, Arjun!", img: "https://robohash.org/charlie" },
-  { name: "George Miloradovich", username: "@george", body: "Impressive work, Arjun! The use of Gemini Pro API and Google Cloud TTS to streamline the animation process is fascinating.", img: "https://robohash.org/dave" },
-  { name: "Adrishikhar Chowdhury", username: "@mota", body: "So glad I found this. I have starred the repo.", img: "https://robohash.org/eve" },
 ];

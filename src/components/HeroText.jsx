@@ -1,13 +1,19 @@
 import { FlipWords } from "./FlipWords";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import ResumeButton from "./ResumeButton";
 
 const HeroText = () => {
-  const words = ["Web", "Cloud", "AI"];
-  const variants = {
-    hidden: { opacity: 0, x: -40 },
-    visible: { opacity: 1, x: 0 },
-  };
+  const reduceMotion = useReducedMotion();
+  const words = ["AI", "Web", "Cloud"];
+  const variants = reduceMotion
+    ? {
+      hidden: { opacity: 1, x: 0 },
+      visible: { opacity: 1, x: 0 },
+    }
+    : {
+      hidden: { opacity: 0, x: -40 },
+      visible: { opacity: 1, x: 0 },
+    };
 
   return (
     <div className="z-10 mt-24 text-center md:mt-48 md:text-left bg-clip-text">
@@ -31,8 +37,8 @@ const HeroText = () => {
             animate="visible"
             transition={{ delay: 1 }}
           >
-            Dedicated to Building <br />
-            Modern & Intelligent
+            ECE Student Building <br />
+            Practical & Intelligent
           </motion.p>
 
           <motion.div
@@ -58,16 +64,6 @@ const HeroText = () => {
             Solutions
           </motion.p>
 
-          <motion.p
-            className="mt-4 text-lg text-neutral-400 tracking-wide"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.9 }}
-          >
-            Full-stack Developer • Cloud Enthusiast • Gen AI Explorer
-          </motion.p>
-
           <ResumeButton delay={2.2} className="mt-2" />
         </div>
       </div>
@@ -91,7 +87,7 @@ const HeroText = () => {
           animate="visible"
           transition={{ delay: 1 }}
         >
-          Dedicated to
+          Building practical
         </motion.p>
 
         <motion.div
@@ -114,7 +110,7 @@ const HeroText = () => {
           animate="visible"
           transition={{ delay: 1.6 }}
         >
-          Experiences
+          Solutions
         </motion.p>
 
         <motion.p
@@ -124,7 +120,7 @@ const HeroText = () => {
           animate="visible"
           transition={{ delay: 1.9 }}
         >
-          <strong className="font-bold">Web • Cloud • AI</strong>
+          <strong className="font-bold">AI • Full Stack • Embedded Systems</strong>
         </motion.p>
 
         <ResumeButton delay={2.2} className="mx-auto" />

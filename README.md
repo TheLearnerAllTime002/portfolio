@@ -133,3 +133,28 @@ Passionate **Full Stack Developer** dedicated to building scalable, high-perform
 ![Open Source](https://img.shields.io/badge/Open%20Source-Yes-green?style=for-the-badge)
 
 </div>
+
+---
+
+## Portfolio content updates
+
+### Add a project from GitHub
+
+The featured projects are curated in `src/constants/index.js`. To show another public repository automatically, add the `portfolio` topic to that repository on GitHub. It will appear under **More Open-Source Projects** the next time the portfolio is loaded. Forks, archived repositories, and repositories already listed as curated projects are excluded. The portfolio reads public repository details from the GitHub API; it does not need a browser token.
+
+### Add a certificate
+
+Put the certificate file in `public/certificates/`, then add an entry to the `certificates` array in `src/constants/index.js`:
+
+```js
+{
+  title: "Certificate title",
+  issuer: "Issuing organization",
+  date: "Month Year",
+  file: "/certificates/your-certificate.pdf",
+  credentialUrl: "https://example.com/verify",
+  credentialId: "Optional credential ID",
+}
+```
+
+The Certificates section and its navigation link stay hidden until at least one certificate is added.

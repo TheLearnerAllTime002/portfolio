@@ -19,12 +19,13 @@ const Project = ({
       <div
         id={`project-${id}`}
         data-project-card
-        className="scroll-reveal flex-wrap items-center justify-between py-10 space-y-14 sm:flex sm:space-y-0"
+        className="scroll-reveal flex-wrap items-center justify-between py-6 space-y-5 sm:flex sm:space-y-0 md:py-8"
         onMouseEnter={() => setPreview(image)}
         onMouseLeave={() => setPreview(null)}
       >
         <div>
           <p className="text-2xl">{title}</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-400">{description}</p>
           {timelineBadge && (
             <a className="project-timeline-badge" href={`#${timelineBadge.target}`}>
               <span aria-hidden="true">↗</span>{timelineBadge.label}
@@ -38,12 +39,15 @@ const Project = ({
                 alt={tag.name}
                 title={tag.name}
                 className="w-9 h-9 rounded-lg hover-animation"
+                loading="lazy"
               />
             ))}
           </div>
         </div>
         <button
+          type="button"
           onClick={() => setIsHidden(true)}
+          aria-haspopup="dialog"
           className="flex items-center gap-1 cursor-pointer hover-animation"
         >
           Read More

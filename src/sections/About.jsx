@@ -19,8 +19,7 @@ const About = () => {
           <div className="z-10">
             <p className="headtext">Hi, I'm Arjun Mitra</p>
             <p className="subtext">
-              An engineering student of Electronics & Communication Engineering who loves building things that think, connect, and solve real problems. 
-              I work across electronics, embedded systems, IoT, AI, and cloud technologies to create smarter, more responsive solutions.
+              I’m an Electronics and Communication Engineering student who builds AI-powered and full-stack applications to solve practical problems. I’m also exploring embedded systems and IoT, connecting software with the physical world.
             </p>
           </div>
           <div className="absolute inset-x-0 pointer-evets-none -bottom-4 h-1/2 sm:h-1/3 bg-gradient-to-t from-indigo" />
@@ -84,9 +83,9 @@ const About = () => {
         {/* Grid 3 */}
         <div className="grid-black-color grid-3">
           <div className="z-10 w-[50%]">
-            <p className="headtext">Time Zone</p>
+            <p className="headtext">Based in Kolkata</p>
             <p className="subtext">
-              I'm based in Kolkata, and open to remote work worldwide
+              Open to collaborating on interesting projects, including remote work.
             </p>
           </div>
           <figure className="absolute left-[30%] top-[10%]">
@@ -105,9 +104,9 @@ const About = () => {
         {/* Grid 5 */}
         <div className="grid-default-color grid-5">
           <div className="z-10 w-[50%]">
-            <p className="headText">Teck Stack</p>
+            <p className="headtext">Tools I Use</p>
             <p className="subtext">
-              I work with a diverse set of languages, frameworks, and tools, enabling me to develop robust and scalable applications.
+              I choose technologies to fit the problem, from web development and AI to connected systems.
             </p>
           </div>
           <div className="absolute inset-y-0 md:inset-y-9 w-full h-full start-[50%] md:scale-125">

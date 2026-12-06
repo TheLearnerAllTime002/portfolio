@@ -21,21 +21,7 @@ const Footer = () => {
         transition={{ duration: 1, delay: 0.5 }}
         viewport={{ once: true }}
       />
-      <motion.div className="flex gap-3 z-10">
-        <motion.p
-          className="hover:text-white transition-colors cursor-pointer"
-          whileHover={{ scale: 1.05 }}
-        >
-          Terms & Conditions
-        </motion.p>
-        <p>|</p>
-        <motion.p
-          className="hover:text-white transition-colors cursor-pointer"
-          whileHover={{ scale: 1.05 }}
-        >
-          Privacy Policy
-        </motion.p>
-      </motion.div>
+      <motion.p className="z-10">Built with React</motion.p>
       <motion.div className="flex gap-4 z-10">
         {mySocials.map((social, index) => (
           <motion.a
@@ -53,7 +39,7 @@ const Footer = () => {
         className="z-10 bg-gradient-to-r from-neutral-400 to-neutral-600 bg-clip-text text-transparent"
         whileHover={{ scale: 1.02 }}
       >
-        © 2025 Arjun Mitra. All rights reserved.
+        © {new Date().getFullYear()} Arjun Mitra.
       </motion.p>
     </motion.section>
   );

@@ -13,16 +13,23 @@ const Projects = () => {
   };
   const [preview, setPreview] = useState(null);
   const [activeCategory, setActiveCategory] = useState("All");
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const filteredProjects =
     activeCategory === "All"
-      ? myProjects
+      ? showAllProjects
+        ? myProjects
+        : myProjects.filter((project) => project.featured)
       : myProjects.filter((p) => p.category === activeCategory);
   return (
     <section
       onMouseMove={handleMouseMove}
-      className="relative c-space section-spacing" id="work"
+      className="relative c-space mt-20 md:mt-30" id="work"
     >
-      <h2 className="text-heading">My Selected Projects</h2>
+      <h2 className="text-heading">Selected Projects</h2>
+      <p className="mt-3 max-w-2xl text-neutral-400">
+        A selection of AI, full-stack and research work. Open a project for its
+        problem, approach, outcome and links.
+      </p>
 
       {/* Category filter bar */}
       <div className="flex flex-wrap justify-center gap-3 mt-8">
@@ -30,6 +37,7 @@ const Projects = () => {
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
+            aria-pressed={activeCategory === cat}
             className={`px-5 py-2 rounded-full text-sm font-medium cursor-pointer backdrop-blur-md transition-all duration-300 border ${
               activeCategory === cat
                 ? "bg-aqua/20 border-aqua/60 text-white shadow-[0_0_18px_rgba(51,194,204,0.35)]"
@@ -45,10 +53,21 @@ const Projects = () => {
       {filteredProjects.map((project) => (
         <Project key={project.id} {...project} setPreview={setPreview} />
       ))}
+      {activeCategory === "All" && (
+        <button
+          type="button"
+          className="mt-8 rounded-full border border-white/20 px-5 py-2 text-sm text-neutral-200 transition hover:border-aqua/60 hover:text-white"
+          onClick={() => setShowAllProjects((showAll) => !showAll)}
+          aria-expanded={showAllProjects}
+        >
+          {showAllProjects ? "Show featured projects" : `Show all ${myProjects.length} projects`}
+        </button>
+      )}
       {preview && (
         <motion.img
           className="fixed top-0 left-0 z-50 object-cover h-56 rounded-lg shadow-lg pointer-events-none w-80"
           src={preview}
+          alt=""
           style={{ x: springX, y: springY }}
         />
       )}

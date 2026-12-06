@@ -1,57 +1,23 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "./sections/Navbar";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Projects from "./sections/Projects";
+import GitHubProjects from "./sections/GitHubProjects";
 import Experiences from "./sections/Experiences";
 import Testimonial from "./sections/Testimonial";
+import Certificates from "./sections/Certificates";
 import Contact from "./sections/Contact";
 import Footer from './sections/Footer';
 import SkeletonLoader from "./components/SkeletonLoader";
 import CommandPalette from "./components/CommandPalette";
-import { myProjects, mySocials } from "./constants";
 
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    let active = true;
-    const startedAt = Date.now();
-    const minimumDisplayTime = 1500;
-    const pageImages = Array.from(document.images).map((image) => image.currentSrc || image.src);
-    const projectImages = myProjects.flatMap((project) => [project.image, ...project.tags.map((tag) => tag.path)]);
-    const socialImages = mySocials.map((social) => social.icon);
-    const sources = [...new Set([...pageImages, ...projectImages, ...socialImages].filter(Boolean))];
-    const imageLoads = sources.map((source) => new Promise((resolve) => {
-      const image = new Image();
-      let settled = false;
-      const settle = () => {
-        if (settled) return;
-        settled = true;
-        resolve();
-      };
-      image.onload = settle;
-      image.onerror = settle;
-      image.src = source;
-      if (image.complete) settle();
-    }));
-
-    let timeoutId;
-    Promise.race([
-      Promise.all(imageLoads),
-      new Promise((resolve) => { timeoutId = window.setTimeout(resolve, 9000); }),
-    ]).then(() => {
-      window.clearTimeout(timeoutId);
-      const remaining = Math.max(0, minimumDisplayTime - (Date.now() - startedAt));
-      window.setTimeout(() => {
-        if (!active) return;
-        window.setTimeout(() => {
-          if (active) setIsLoading(false);
-        }, 220);
-      }, remaining);
-    });
-
-    return () => { active = false; window.clearTimeout(timeoutId); };
+    const timeoutId = window.setTimeout(() => setIsLoading(false), 450);
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {
@@ -77,9 +43,20 @@ const App = () => {
         currentObserver.unobserve(entry.target);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -48px 0px" });
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+          if (node.matches(".scroll-reveal")) observer.observe(node);
+          node.querySelectorAll(".scroll-reveal").forEach((item) => observer.observe(item));
+        });
+      });
+    });
 
     revealItems.forEach((item) => observer.observe(item));
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
     return () => {
+      mutationObserver.disconnect();
       observer.disconnect();
       root.classList.remove("scroll-reveal-ready");
     };
@@ -93,8 +70,10 @@ const App = () => {
       <Hero />
       <About />
       <Projects />
+      <GitHubProjects />
       <Experiences />
       <Testimonial />
+      <Certificates />
       <Contact />
       <Footer/>
       </div>

@@ -66,9 +66,11 @@ const ProjectDetails = ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
     })[character]);
     const stack = tags.map((tag) => escapeHtml(tag.name)).join(" · ");
+    const middleLabel = caseStudy?.contribution ? "My contribution" : "Approach";
+    const middleText = caseStudy?.contribution || caseStudy?.approach;
     const details = caseStudy
       ? `<section class="case-study"><h2>Case study</h2>${[
-        ["Problem", caseStudy.problem], ["Approach", caseStudy.approach], ["Result", caseStudy.result],
+        ["Problem", caseStudy.problem], [middleLabel, middleText], ["Result", caseStudy.result],
       ].map(([label, text]) => `<div><h3>${label}</h3><p>${escapeHtml(text)}</p></div>`).join("")}</section>`
       : `<section><h2>Project overview</h2>${subDescription.map((line) => `<p>${escapeHtml(line)}</p>`).join("")}</section>`;
 
@@ -125,11 +127,16 @@ const ProjectDetails = ({
             <section className="project-case-study" aria-label="Project case study">
               <div className="project-case-study-heading">
                 <p className="project-case-study-kicker">Case study</p>
-                <p className="project-case-study-flow">Problem <span>→</span> Approach <span>→</span> Result</p>
+                <p className="project-case-study-flow">
+                  Problem <span>→</span> {caseStudy.contribution ? "My contribution" : "Approach"} <span>→</span> Result
+                </p>
               </div>
               <div className="project-case-study-grid">
                 <article><h6>Problem</h6><p>{caseStudy.problem}</p></article>
-                <article><h6>Approach</h6><p>{caseStudy.approach}</p></article>
+                <article>
+                  <h6>{caseStudy.contribution ? "My contribution" : "Approach"}</h6>
+                  <p>{caseStudy.contribution || caseStudy.approach}</p>
+                </article>
                 <article className="project-case-study-result"><h6>Result</h6><p>{caseStudy.result}</p></article>
               </div>
               <div className="project-case-study-stack"><span>Stack</span>{tags.map((tag) => <span key={tag.id}>{tag.name}</span>)}</div>

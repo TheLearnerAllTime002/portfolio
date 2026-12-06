@@ -1,48 +1,35 @@
-import { Canvas, useFrame } from "@react-three/fiber";
+import { lazy, Suspense, useEffect, useState } from "react";
 import HeroText from "../components/HeroText";
 import ParallaxBackground from "../components/parallaxBackground";
-import { Astronaut } from "../components/Astronaut";
-import { Float } from "@react-three/drei";
-import { useMediaQuery } from "react-responsive";
-import { easing } from "maath";
-import { Suspense } from "react";
-import Loader from "../components/Loader";
+
+const HeroScene = lazy(() => import("../components/HeroScene"));
 
 const Hero = () => {
-  const isMobile = useMediaQuery({ maxWidth: 853 });
+  const [loadScene, setLoadScene] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    if (window.requestIdleCallback && window.cancelIdleCallback) {
+      const callbackId = window.requestIdleCallback(() => setLoadScene(true), { timeout: 1500 });
+      return () => window.cancelIdleCallback(callbackId);
+    }
+
+    const timeoutId = window.setTimeout(() => setLoadScene(true), 500);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
+
   return (
     <section className="flex items-start justify-center min-h-screen overflow-hidden md:items-start md:justify-start c-space" id="home">
       <HeroText />
       <ParallaxBackground />
-      <figure
-        className="absolute inset-0"
-        style={{ width: "100vw", height: "100vh" }}
-      >
-        <Canvas camera={{ position: [0, 1, 3] }}>
-          <Suspense fallback={<Loader />}>
-            <Float>
-              <Astronaut
-                scale={isMobile && 0.23}
-                position={isMobile && [0, -1.5, 0]}
-              />
-            </Float>
-            <Rig />
-          </Suspense>
-        </Canvas>
-      </figure>
+      {loadScene && (
+        <Suspense fallback={null}>
+          <HeroScene />
+        </Suspense>
+      )}
     </section>
   );
 };
-
-function Rig() {
-  return useFrame((state, delta) => {
-    easing.damp3(
-      state.camera.position,
-      [state.mouse.x / 10, 1 + state.mouse.y / 10, 3],
-      0.5,
-      delta
-    );
-  });
-}
 
 export default Hero;

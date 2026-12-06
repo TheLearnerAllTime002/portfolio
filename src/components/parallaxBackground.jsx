@@ -1,6 +1,7 @@
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 
 const ParallaxBackground = () => {
+  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const x = useSpring(scrollYProgress, { damping: 50 });
   const mountain3Y = useTransform(x, [0, 0.5], ["0%", "70%"]);
@@ -27,7 +28,7 @@ const ParallaxBackground = () => {
             backgroundImage: "url(/assets/mountain-3.png)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            y: mountain3Y,
+            y: reduceMotion ? "0%" : mountain3Y,
           }}
         />
         {/* Planets */}
@@ -37,7 +38,7 @@ const ParallaxBackground = () => {
             backgroundImage: "url(/assets/planets.png)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            x: planetsX,
+            x: reduceMotion ? "0%" : planetsX,
           }}
         />
         {/* Mountain Layer 2 */}
@@ -47,7 +48,7 @@ const ParallaxBackground = () => {
             backgroundImage: "url(/assets/mountain-2.png)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            y: mountain2Y,
+            y: reduceMotion ? "0%" : mountain2Y,
           }}
         />
         {/* Mountaine Layer 1 */}
@@ -57,7 +58,7 @@ const ParallaxBackground = () => {
             backgroundImage: "url(/assets/mountain-1.png)",
             backgroundPosition: "bottom",
             backgroundSize: "cover",
-            y: mountain1Y,
+            y: reduceMotion ? "0%" : mountain1Y,
           }}
         />
       </div>
