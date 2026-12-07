@@ -9,21 +9,17 @@ import Testimonial from "./sections/Testimonial";
 import Certificates from "./sections/Certificates";
 import Contact from "./sections/Contact";
 import Footer from './sections/Footer';
-import SkeletonLoader from "./components/SkeletonLoader";
+import WaterFillPreloader from "./components/WaterFillPreloader";
 import CommandPalette from "./components/CommandPalette";
 
 const App = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isIntroActive, setIsIntroActive] = useState(true);
+  const [isIntroRevealing, setIsIntroRevealing] = useState(false);
 
   useEffect(() => {
-    const timeoutId = window.setTimeout(() => setIsLoading(false), 450);
-    return () => window.clearTimeout(timeoutId);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("portfolio-loading", isLoading);
-    return () => document.documentElement.classList.remove("portfolio-loading");
-  }, [isLoading]);
+    document.documentElement.classList.toggle("portfolio-intro-active", isIntroActive);
+    return () => document.documentElement.classList.remove("portfolio-intro-active");
+  }, [isIntroActive]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -64,10 +60,15 @@ const App = () => {
 
   return (
     <>
-      {isLoading && <SkeletonLoader />}
-      <div className={`container mx-auto max-w-7xl portfolio-content ${isLoading ? "portfolio-content-loading" : "portfolio-content-ready"}`}>
+      {isIntroActive && (
+        <WaterFillPreloader
+          onFadeStart={() => setIsIntroRevealing(true)}
+          onComplete={() => setIsIntroActive(false)}
+        />
+      )}
+      <div className={`container mx-auto max-w-7xl portfolio-content ${isIntroRevealing ? "portfolio-content-ready" : "portfolio-content-loading"}`}>
       <Navbar />
-      <Hero />
+      <Hero introReady={isIntroRevealing} />
       <About />
       <Projects />
       <GitHubProjects />
@@ -77,7 +78,7 @@ const App = () => {
       <Contact />
       <Footer/>
       </div>
-      {!isLoading && <CommandPalette />}
+      {!isIntroActive && <CommandPalette />}
     </>
   );
 };

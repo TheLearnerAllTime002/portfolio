@@ -11,7 +11,7 @@ import { useGLTF, useAnimations } from "@react-three/drei";
 import { useMotionValue, useSpring } from "motion/react";
 import { useFrame } from "@react-three/fiber";
 
-export function Astronaut(props) {
+export function Astronaut({ startEntrance = false, ...props }) {
   const group = useRef();
   const { nodes, materials, animations } = useGLTF(
     "/models/tenhun_falling_spaceman_fanart.glb"
@@ -24,10 +24,10 @@ export function Astronaut(props) {
   }, [actions, animations]);
 
   const yPosition = useMotionValue(5);
-  const ySpring = useSpring(yPosition, { damping: 30 });
+  const ySpring = useSpring(yPosition, { stiffness: 55, damping: 22, mass: 1.15 });
   useEffect(() => {
-    ySpring.set(-1);
-  }, [ySpring]);
+    if (startEntrance) ySpring.set(-1);
+  }, [startEntrance, ySpring]);
   useFrame(() => {
     group.current.position.y = ySpring.get();
   });

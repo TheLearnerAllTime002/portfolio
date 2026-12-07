@@ -4,7 +4,7 @@ import ParallaxBackground from "../components/parallaxBackground";
 
 const HeroScene = lazy(() => import("../components/HeroScene"));
 
-const Hero = () => {
+const Hero = ({ introReady }) => {
   const [loadScene, setLoadScene] = useState(false);
 
   useEffect(() => {
@@ -20,12 +20,14 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="flex items-start justify-center min-h-screen overflow-hidden md:items-start md:justify-start c-space" id="home">
-      <HeroText />
+    <section className="hero-full-bleed relative flex min-h-screen items-start justify-center overflow-hidden md:items-start md:justify-start" id="home">
+      <div className="hero-copy-frame mx-auto w-full max-w-7xl c-space">
+        <HeroText />
+      </div>
       <ParallaxBackground />
       {loadScene && (
         <Suspense fallback={null}>
-          <HeroScene />
+          <HeroScene introReady={introReady} />
         </Suspense>
       )}
     </section>

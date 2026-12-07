@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { Astronaut } from "./Astronaut";
 import Loader from "./Loader";
 
-const HeroScene = () => {
+const HeroScene = ({ introReady }) => {
   const isMobile = useMediaQuery({ maxWidth: 853 });
 
   return (
@@ -15,6 +15,7 @@ const HeroScene = () => {
         <Suspense fallback={<Loader />}>
           <Float>
             <Astronaut
+              startEntrance={introReady}
               scale={isMobile ? 0.23 : undefined}
               position={isMobile ? [0, -1.5, 0] : undefined}
             />

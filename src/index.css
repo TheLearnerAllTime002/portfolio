@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Funnel+Display:wght@300..800&display=swap");
 @import "tailwindcss";
 @theme {
   --color-primary: #030412;
@@ -81,6 +81,32 @@ html {
   transform: translateY(0);
 }
 
+.portfolio-content-ready #home {
+  animation: hero-preloader-reveal 1.2s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+#home.hero-full-bleed {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+}
+
+.hero-copy-frame {
+  position: relative;
+  z-index: 10;
+}
+
+@keyframes hero-preloader-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html,
   body {
@@ -97,6 +123,11 @@ html {
     transform: none !important;
     transition: none !important;
   }
+
+  .portfolio-content-ready #home {
+    animation: none;
+  }
+
 }
 
 html::-webkit-scrollbar {
@@ -124,13 +155,13 @@ html::-webkit-scrollbar-thumb:hover {
   box-shadow: 0 0 16px rgb(102 210 255 / 70%);
 }
 
-html.portfolio-loading,
-html.portfolio-loading body {
+html.portfolio-intro-active,
+html.portfolio-intro-active body {
   overflow: hidden;
 }
 
 .portfolio-content {
-  transition: opacity .35s ease;
+  transition: opacity 1.05s cubic-bezier(.22, 1, .36, 1);
 }
 
 .portfolio-content-loading {
@@ -142,144 +173,7 @@ html.portfolio-loading body {
   opacity: 1;
 }
 
-/* Shimmer skeleton shown only while page images load */
-.skeleton-loader {
-  position: fixed;
-  z-index: 100;
-  inset: 0;
-  overflow: hidden;
-  background: #030412;
-}
-
-.skeleton-block {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #171b35;
-}
-
-.skeleton-block::after {
-  position: absolute;
-  inset: 0;
-  transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgb(180 190 255 / 13%), transparent);
-  content: "";
-  animation: skeleton-shimmer 1.45s ease-in-out infinite;
-}
-
-.skeleton-nav {
-  display: flex;
-  height: 76px;
-  max-width: 1280px;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-.skeleton-brand {
-  width: 46px;
-  height: 36px;
-}
-
-.skeleton-nav-links {
-  width: min(34vw, 250px);
-  height: 28px;
-  border-radius: 999px;
-}
-
-.skeleton-hero {
-  display: grid;
-  width: min(100% - 3rem, 1120px);
-  min-height: min(72vh, 620px);
-  grid-template-columns: 1fr .8fr;
-  align-items: center;
-  gap: 2rem;
-  margin: 0 auto;
-}
-
-.skeleton-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.skeleton-eyebrow {
-  width: 210px;
-  height: 12px;
-}
-
-.skeleton-title {
-  width: min(100%, 490px);
-  height: clamp(42px, 7vw, 78px);
-}
-
-.skeleton-title-short {
-  width: 68%;
-}
-
-.skeleton-description {
-  width: min(100%, 420px);
-  height: 14px;
-  margin-top: .35rem;
-}
-
-.skeleton-description-short {
-  width: 73%;
-  margin-top: -.45rem;
-}
-
-.skeleton-button {
-  width: 170px;
-  height: 46px;
-  margin-top: .7rem;
-  border-radius: 999px;
-}
-
-.skeleton-art {
-  width: min(36vw, 390px);
-  aspect-ratio: 1;
-  justify-self: center;
-  border-radius: 50%;
-  background: radial-gradient(circle, #20264a 0 35%, #171b35 68%);
-}
-
-@keyframes skeleton-shimmer {
-  100% { transform: translateX(100%); }
-}
-
-@media (max-width: 640px) {
-  .skeleton-nav { height: 64px; padding: 0 1.25rem; }
-  .skeleton-nav-links { width: 96px; }
-  .skeleton-hero {
-    position: relative;
-    min-height: 78vh;
-    grid-template-columns: 1fr;
-    align-content: center;
-    gap: 2.25rem;
-  }
-  .skeleton-art {
-    position: absolute;
-    z-index: 0;
-    right: -25%;
-    bottom: 8%;
-    width: 78vw;
-    opacity: .6;
-  }
-
-  .skeleton-copy {
-    position: relative;
-    z-index: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .skeleton-block::after {
-    animation: none;
-  }
-
   .portfolio-content {
     transition-duration: .01ms;
   }
