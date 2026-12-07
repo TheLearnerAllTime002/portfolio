@@ -294,7 +294,7 @@ html.portfolio-loading body {
 }
 
 .section-spacing {
-  @apply min-h-screen mt-20 md:mt-30;
+  @apply mt-12 md:mt-20;
 }
 
 .text-heading {

@@ -23,7 +23,7 @@ const Projects = () => {
   return (
     <section
       onMouseMove={handleMouseMove}
-      className="relative c-space mt-20 md:mt-30" id="work"
+      className="relative c-space mt-12 md:mt-20" id="work"
     >
       <h2 className="text-heading">Selected Projects</h2>
       <p className="mt-3 max-w-2xl text-neutral-400">
